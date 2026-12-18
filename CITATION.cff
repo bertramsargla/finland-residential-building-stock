@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite them as below."
+type: dataset
+title: "Residential building stock in Finland by postcode and municipality"
+version: "2026-12-18"
+date-released: "2026-12-18"
+authors:
+  - name: "Osoiteraportti (BSI OÜ)"
+    email: "info@osoiteraportti.fi"
+    website: "https://osoiteraportti.fi/"
+license: CC-BY-4.0
+url: "https://osoiteraportti.fi/rakennuskanta"
+abstract: >-
+  Counts of small houses, apartment buildings and holiday homes, dwellings,
+  median completion year, buildings and dwellings by construction period, and
+  main heating energy source for 2,987 Finnish postcodes and 308 municipalities.
+  Aggregated from open building register data. Register data as of 2026-12-18.
+keywords:
+  - Finland
+  - building stock
+  - rakennuskanta
+  - housing
+  - dwellings
+  - postcode
+  - municipality
+  - heating
+references:
+  - type: dataset
+    title: "Rakennetun ympäristön tietojärjestelmän rakennustiedot ja rakennusten osoitetiedot"
+    authors:
+      - name: "Suomen ympäristökeskus Syke"
+    license: CC-BY-4.0
+    url: "https://avoindata.suomi.fi/data/fi/dataset/rakennetun-ympariston-tietojarjestelman-rakennustiedot"
+    notes: "Attribution: Lähde: Syke Ryhti"

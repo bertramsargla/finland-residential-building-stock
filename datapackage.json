@@ -1,0 +1,700 @@
+{
+  "name": "finland-residential-building-stock",
+  "title": "Residential building stock in Finland by postcode and municipality",
+  "description": "Counts of small houses, apartment buildings and holiday homes, dwellings, median completion year, buildings and dwellings by construction period, and main heating energy source, aggregated from open building register data. Register data as of 2026-12-18.",
+  "version": "2026-12-18",
+  "created": "2026-12-18",
+  "homepage": "https://osoiteraportti.fi/rakennuskanta",
+  "keywords": [
+    "Finland",
+    "building stock",
+    "rakennuskanta",
+    "housing",
+    "dwellings",
+    "postcode",
+    "municipality",
+    "heating"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Osoiteraportti (BSI OÜ)",
+      "role": "publisher",
+      "email": "info@osoiteraportti.fi",
+      "path": "https://osoiteraportti.fi/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rakennetun ympäristön tietojärjestelmän rakennustiedot ja rakennusten osoitetiedot, Suomen ympäristökeskus Syke. Attribution: Lähde: Syke Ryhti. Licence CC BY 4.0",
+      "path": "https://avoindata.suomi.fi/data/fi/dataset/rakennetun-ympariston-tietojarjestelman-rakennustiedot"
+    }
+  ],
+  "resources": [
+    {
+      "name": "residential_buildings_by_postcode",
+      "path": "data/residential_buildings_by_postcode.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 366827,
+      "hash": "sha256:7d4edf5c8a359a521c9c998be1c7cc6bd042aa0f04248fa4b5b85f49e4e25d8f",
+      "description": "One row per postcode with at least 5 residential buildings (small houses + apartment buildings).",
+      "schema": {
+        "fields": [
+          {
+            "name": "postcode",
+            "type": "string",
+            "title": "postinumero",
+            "description": "Postcode (5 digits, leading zeros kept). | Postinumero (5 numeroa, etunollat säilytetty).",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "[0-9]{5}"
+            }
+          },
+          {
+            "name": "postal_office",
+            "type": "string",
+            "title": "postitoimipaikka",
+            "description": "Post office name in Finnish (most common for the postcode in the address data). | Postitoimipaikan nimi suomeksi (postinumeron osoitteissa yleisin)."
+          },
+          {
+            "name": "postal_office_sv",
+            "type": "string",
+            "title": "postitoimipaikka_ruotsiksi",
+            "description": "Post office name in Swedish where the address data give a different Swedish name; otherwise empty. | Postitoimipaikan nimi ruotsiksi, jos osoitetiedoissa on eri ruotsinkielinen nimi; muuten tyhjä."
+          },
+          {
+            "name": "municipality_code",
+            "type": "string",
+            "title": "kuntanumero",
+            "description": "Three-digit municipality code. For a postcode: the municipality that holds most of the counted buildings. | Kolminumeroinen kuntanumero. Postinumerotiedostossa se kunta, jossa on suurin osa lasketuista rakennuksista.",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{3}"
+            }
+          },
+          {
+            "name": "municipality_name",
+            "type": "string",
+            "title": "kunta",
+            "description": "Municipality name in Finnish (official name; bilingual form for Mariehamn). | Kunnan nimi suomeksi (virallinen nimi; Maarianhaminalla kaksikielinen muoto)."
+          },
+          {
+            "name": "municipality_share_pct",
+            "type": "number",
+            "title": "kunnan_osuus_pct",
+            "description": "Share of the postcode's counted buildings (small houses, apartment buildings and holiday homes) that are in municipality_code, in percent, 1 decimal. Below 100 means the postcode area crosses a municipal border. | Osuus postinumeron lasketuista rakennuksista (pientalot, kerrostalot ja vapaa-ajan asuinrakennukset), jotka ovat kunnassa municipality_code, prosentteina, 1 desimaali. Alle 100 tarkoittaa, että postinumeroalue ulottuu useampaan kuntaan."
+          },
+          {
+            "name": "small_houses",
+            "type": "integer",
+            "title": "pientalot",
+            "description": "Buildings in the class \"Pientalo\" (small residential buildings: detached, semi-detached and row houses). | Rakennukset luokassa \"Pientalo\" (omakoti-, pari- ja rivitalot).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "apartment_buildings",
+            "type": "integer",
+            "title": "kerrostalot",
+            "description": "Buildings in the class \"Kerrostalo\" (blocks of flats). | Rakennukset luokassa \"Kerrostalo\".",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "residential_buildings",
+            "type": "integer",
+            "title": "asuinrakennukset",
+            "description": "small_houses + apartment_buildings. Holiday homes are not included. | pientalot + kerrostalot. Vapaa-ajan asuinrakennukset eivät sisälly.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "holiday_homes",
+            "type": "integer",
+            "title": "vapaa_ajan_asuinrakennukset",
+            "description": "Buildings in the class \"Vapaa-ajan asuinrakennus\" (holiday homes). Counted only here; not included in any other column. | Rakennukset luokassa \"Vapaa-ajan asuinrakennus\". Lasketaan vain tähän sarakkeeseen.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings",
+            "type": "integer",
+            "title": "asunnot",
+            "description": "Dwellings in residential buildings: the recorded number of dwellings; a small house with no recorded number counts as 1, an apartment building with no recorded number as 0. | Asuinrakennusten asunnot: rekisteriin merkitty asuntojen lukumäärä; pientalo, jolta luku puuttuu, lasketaan yhdeksi asunnoksi, kerrostalo, jolta luku puuttuu, nollaksi.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "small_houses_without_dwelling_count",
+            "type": "integer",
+            "title": "pientalot_ilman_asuntomaaraa",
+            "description": "Small houses with no recorded number of dwellings (each counted as 1 dwelling). | Pientalot, joilta asuntojen lukumäärä puuttuu (kukin laskettu yhdeksi asunnoksi).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "apartment_buildings_without_dwelling_count",
+            "type": "integer",
+            "title": "kerrostalot_ilman_asuntomaaraa",
+            "description": "Apartment buildings with no recorded number of dwellings (they add 0 to dwellings). | Kerrostalot, joilta asuntojen lukumäärä puuttuu (eivät kasvata asuntojen määrää).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "median_completion_year",
+            "type": "integer",
+            "title": "valmistumisvuoden_mediaani",
+            "description": "Median completion year of residential buildings with a known year. With an even count, the upper of the two middle values. | Asuinrakennusten valmistumisvuoden mediaani niistä, joilla vuosi on tiedossa. Parillisella määrällä ylempi kahdesta keskimmäisestä."
+          },
+          {
+            "name": "buildings_with_completion_year",
+            "type": "integer",
+            "title": "rakennukset_joilla_valmistumisvuosi",
+            "description": "Residential buildings with a usable completion year (1600 to 2026). Base of the median and of the period columns. | Asuinrakennukset, joilla on käyttökelpoinen valmistumisvuosi (1600–2026). Mediaanin ja jaksosarakkeiden pohja.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_before_1940",
+            "type": "integer",
+            "title": "rakennukset_ennen_1940",
+            "description": "Residential buildings completed before 1940. | Asuinrakennukset, jotka valmistuivat ennen vuotta 1940.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_1940_1959",
+            "type": "integer",
+            "title": "rakennukset_1940_1959",
+            "description": "Residential buildings completed 1940 to 1959. | Asuinrakennukset, jotka valmistuivat 1940–1959.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_1960_1979",
+            "type": "integer",
+            "title": "rakennukset_1960_1979",
+            "description": "Residential buildings completed 1960 to 1979. | Asuinrakennukset, jotka valmistuivat 1960–1979.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_1980_1999",
+            "type": "integer",
+            "title": "rakennukset_1980_1999",
+            "description": "Residential buildings completed 1980 to 1999. | Asuinrakennukset, jotka valmistuivat 1980–1999.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_2000_2009",
+            "type": "integer",
+            "title": "rakennukset_2000_2009",
+            "description": "Residential buildings completed 2000 to 2009. | Asuinrakennukset, jotka valmistuivat 2000–2009.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_2010_or_later",
+            "type": "integer",
+            "title": "rakennukset_2010_jalkeen",
+            "description": "Residential buildings completed 2010 or later. | Asuinrakennukset, jotka valmistuivat 2010 tai myöhemmin.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_before_1940",
+            "type": "integer",
+            "title": "asunnot_ennen_1940",
+            "description": "Dwellings in residential buildings completed before 1940. | Asunnot asuinrakennuksissa, jotka valmistuivat ennen vuotta 1940.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_1940_1959",
+            "type": "integer",
+            "title": "asunnot_1940_1959",
+            "description": "Dwellings in residential buildings completed 1940 to 1959. | Asunnot asuinrakennuksissa, jotka valmistuivat 1940–1959.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_1960_1979",
+            "type": "integer",
+            "title": "asunnot_1960_1979",
+            "description": "Dwellings in residential buildings completed 1960 to 1979. | Asunnot asuinrakennuksissa, jotka valmistuivat 1960–1979.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_1980_1999",
+            "type": "integer",
+            "title": "asunnot_1980_1999",
+            "description": "Dwellings in residential buildings completed 1980 to 1999. | Asunnot asuinrakennuksissa, jotka valmistuivat 1980–1999.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_2000_2009",
+            "type": "integer",
+            "title": "asunnot_2000_2009",
+            "description": "Dwellings in residential buildings completed 2000 to 2009. | Asunnot asuinrakennuksissa, jotka valmistuivat 2000–2009.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_2010_or_later",
+            "type": "integer",
+            "title": "asunnot_2010_jalkeen",
+            "description": "Dwellings in residential buildings completed 2010 or later. | Asunnot asuinrakennuksissa, jotka valmistuivat 2010 tai myöhemmin.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_district",
+            "type": "integer",
+            "title": "lammitys_kaukolampo",
+            "description": "Residential buildings whose main heating energy source is district or area heating (code 01). | Asuinrakennukset, joiden lämmitysenergian lähde on kauko- tai aluelämpö (koodi 01).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_electricity",
+            "type": "integer",
+            "title": "lammitys_sahko",
+            "description": "Residential buildings whose main heating energy source is electricity (04). | Asuinrakennukset, joiden lämmitysenergian lähde on sähkö (04).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_oil",
+            "type": "integer",
+            "title": "lammitys_oljy",
+            "description": "Residential buildings whose main heating energy source is light or heavy fuel oil (02, 03). | Asuinrakennukset, joiden lämmitysenergian lähde on kevyt tai raskas polttoöljy (02, 03).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_ground_source_or_heat_pump",
+            "type": "integer",
+            "title": "lammitys_maalampo_tai_lampopumppu",
+            "description": "Residential buildings whose main heating energy source is ground source heat or heat pump (09, 11, 1101 to 1104; solar 10 is also grouped here). | Asuinrakennukset, joiden lämmitysenergian lähde on maalämpö tai lämpöpumppu (09, 11, 1101–1104; myös aurinkoenergia 10).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_wood_or_peat",
+            "type": "integer",
+            "title": "lammitys_puu_tai_turve",
+            "description": "Residential buildings whose main heating energy source is wood or peat (07, 08). | Asuinrakennukset, joiden lämmitysenergian lähde on puu tai turve (07, 08).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_other",
+            "type": "integer",
+            "title": "lammitys_muu",
+            "description": "Residential buildings whose main heating energy source is gas, coal or other (05, 06, 99). | Asuinrakennukset, joiden lämmitysenergian lähde on kaasu, kivihiili tai muu (05, 06, 99).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_unknown",
+            "type": "integer",
+            "title": "lammitys_ei_tietoa",
+            "description": "Residential buildings with no recorded heating energy source. | Asuinrakennukset, joilta lämmitysenergian lähde puuttuu.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "postcode"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "residential_buildings_by_municipality",
+      "path": "data/residential_buildings_by_municipality.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 42440,
+      "hash": "sha256:4127ab9dc4e2a29f6a025491e080313a322af7f0a765d8fa49c24b7bd12ea748",
+      "description": "One row per municipality (308 municipalities, 2026 division).",
+      "schema": {
+        "fields": [
+          {
+            "name": "municipality_code",
+            "type": "string",
+            "title": "kuntanumero",
+            "description": "Three-digit municipality code. For a postcode: the municipality that holds most of the counted buildings. | Kolminumeroinen kuntanumero. Postinumerotiedostossa se kunta, jossa on suurin osa lasketuista rakennuksista.",
+            "constraints": {
+              "required": true,
+              "pattern": "[0-9]{3}"
+            }
+          },
+          {
+            "name": "municipality_name",
+            "type": "string",
+            "title": "kunta",
+            "description": "Municipality name in Finnish (official name; bilingual form for Mariehamn). | Kunnan nimi suomeksi (virallinen nimi; Maarianhaminalla kaksikielinen muoto)."
+          },
+          {
+            "name": "municipality_name_sv",
+            "type": "string",
+            "title": "kunta_ruotsiksi",
+            "description": "Municipality name in Swedish. | Kunnan nimi ruotsiksi."
+          },
+          {
+            "name": "small_houses",
+            "type": "integer",
+            "title": "pientalot",
+            "description": "Buildings in the class \"Pientalo\" (small residential buildings: detached, semi-detached and row houses). | Rakennukset luokassa \"Pientalo\" (omakoti-, pari- ja rivitalot).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "apartment_buildings",
+            "type": "integer",
+            "title": "kerrostalot",
+            "description": "Buildings in the class \"Kerrostalo\" (blocks of flats). | Rakennukset luokassa \"Kerrostalo\".",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "residential_buildings",
+            "type": "integer",
+            "title": "asuinrakennukset",
+            "description": "small_houses + apartment_buildings. Holiday homes are not included. | pientalot + kerrostalot. Vapaa-ajan asuinrakennukset eivät sisälly.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "holiday_homes",
+            "type": "integer",
+            "title": "vapaa_ajan_asuinrakennukset",
+            "description": "Buildings in the class \"Vapaa-ajan asuinrakennus\" (holiday homes). Counted only here; not included in any other column. | Rakennukset luokassa \"Vapaa-ajan asuinrakennus\". Lasketaan vain tähän sarakkeeseen.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings",
+            "type": "integer",
+            "title": "asunnot",
+            "description": "Dwellings in residential buildings: the recorded number of dwellings; a small house with no recorded number counts as 1, an apartment building with no recorded number as 0. | Asuinrakennusten asunnot: rekisteriin merkitty asuntojen lukumäärä; pientalo, jolta luku puuttuu, lasketaan yhdeksi asunnoksi, kerrostalo, jolta luku puuttuu, nollaksi.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "small_houses_without_dwelling_count",
+            "type": "integer",
+            "title": "pientalot_ilman_asuntomaaraa",
+            "description": "Small houses with no recorded number of dwellings (each counted as 1 dwelling). | Pientalot, joilta asuntojen lukumäärä puuttuu (kukin laskettu yhdeksi asunnoksi).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "apartment_buildings_without_dwelling_count",
+            "type": "integer",
+            "title": "kerrostalot_ilman_asuntomaaraa",
+            "description": "Apartment buildings with no recorded number of dwellings (they add 0 to dwellings). | Kerrostalot, joilta asuntojen lukumäärä puuttuu (eivät kasvata asuntojen määrää).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "median_completion_year",
+            "type": "integer",
+            "title": "valmistumisvuoden_mediaani",
+            "description": "Median completion year of residential buildings with a known year. With an even count, the upper of the two middle values. | Asuinrakennusten valmistumisvuoden mediaani niistä, joilla vuosi on tiedossa. Parillisella määrällä ylempi kahdesta keskimmäisestä."
+          },
+          {
+            "name": "buildings_with_completion_year",
+            "type": "integer",
+            "title": "rakennukset_joilla_valmistumisvuosi",
+            "description": "Residential buildings with a usable completion year (1600 to 2026). Base of the median and of the period columns. | Asuinrakennukset, joilla on käyttökelpoinen valmistumisvuosi (1600–2026). Mediaanin ja jaksosarakkeiden pohja.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_before_1940",
+            "type": "integer",
+            "title": "rakennukset_ennen_1940",
+            "description": "Residential buildings completed before 1940. | Asuinrakennukset, jotka valmistuivat ennen vuotta 1940.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_1940_1959",
+            "type": "integer",
+            "title": "rakennukset_1940_1959",
+            "description": "Residential buildings completed 1940 to 1959. | Asuinrakennukset, jotka valmistuivat 1940–1959.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_1960_1979",
+            "type": "integer",
+            "title": "rakennukset_1960_1979",
+            "description": "Residential buildings completed 1960 to 1979. | Asuinrakennukset, jotka valmistuivat 1960–1979.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_1980_1999",
+            "type": "integer",
+            "title": "rakennukset_1980_1999",
+            "description": "Residential buildings completed 1980 to 1999. | Asuinrakennukset, jotka valmistuivat 1980–1999.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_2000_2009",
+            "type": "integer",
+            "title": "rakennukset_2000_2009",
+            "description": "Residential buildings completed 2000 to 2009. | Asuinrakennukset, jotka valmistuivat 2000–2009.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "buildings_2010_or_later",
+            "type": "integer",
+            "title": "rakennukset_2010_jalkeen",
+            "description": "Residential buildings completed 2010 or later. | Asuinrakennukset, jotka valmistuivat 2010 tai myöhemmin.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_before_1940",
+            "type": "integer",
+            "title": "asunnot_ennen_1940",
+            "description": "Dwellings in residential buildings completed before 1940. | Asunnot asuinrakennuksissa, jotka valmistuivat ennen vuotta 1940.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_1940_1959",
+            "type": "integer",
+            "title": "asunnot_1940_1959",
+            "description": "Dwellings in residential buildings completed 1940 to 1959. | Asunnot asuinrakennuksissa, jotka valmistuivat 1940–1959.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_1960_1979",
+            "type": "integer",
+            "title": "asunnot_1960_1979",
+            "description": "Dwellings in residential buildings completed 1960 to 1979. | Asunnot asuinrakennuksissa, jotka valmistuivat 1960–1979.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_1980_1999",
+            "type": "integer",
+            "title": "asunnot_1980_1999",
+            "description": "Dwellings in residential buildings completed 1980 to 1999. | Asunnot asuinrakennuksissa, jotka valmistuivat 1980–1999.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_2000_2009",
+            "type": "integer",
+            "title": "asunnot_2000_2009",
+            "description": "Dwellings in residential buildings completed 2000 to 2009. | Asunnot asuinrakennuksissa, jotka valmistuivat 2000–2009.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "dwellings_2010_or_later",
+            "type": "integer",
+            "title": "asunnot_2010_jalkeen",
+            "description": "Dwellings in residential buildings completed 2010 or later. | Asunnot asuinrakennuksissa, jotka valmistuivat 2010 tai myöhemmin.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_district",
+            "type": "integer",
+            "title": "lammitys_kaukolampo",
+            "description": "Residential buildings whose main heating energy source is district or area heating (code 01). | Asuinrakennukset, joiden lämmitysenergian lähde on kauko- tai aluelämpö (koodi 01).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_electricity",
+            "type": "integer",
+            "title": "lammitys_sahko",
+            "description": "Residential buildings whose main heating energy source is electricity (04). | Asuinrakennukset, joiden lämmitysenergian lähde on sähkö (04).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_oil",
+            "type": "integer",
+            "title": "lammitys_oljy",
+            "description": "Residential buildings whose main heating energy source is light or heavy fuel oil (02, 03). | Asuinrakennukset, joiden lämmitysenergian lähde on kevyt tai raskas polttoöljy (02, 03).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_ground_source_or_heat_pump",
+            "type": "integer",
+            "title": "lammitys_maalampo_tai_lampopumppu",
+            "description": "Residential buildings whose main heating energy source is ground source heat or heat pump (09, 11, 1101 to 1104; solar 10 is also grouped here). | Asuinrakennukset, joiden lämmitysenergian lähde on maalämpö tai lämpöpumppu (09, 11, 1101–1104; myös aurinkoenergia 10).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_wood_or_peat",
+            "type": "integer",
+            "title": "lammitys_puu_tai_turve",
+            "description": "Residential buildings whose main heating energy source is wood or peat (07, 08). | Asuinrakennukset, joiden lämmitysenergian lähde on puu tai turve (07, 08).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_other",
+            "type": "integer",
+            "title": "lammitys_muu",
+            "description": "Residential buildings whose main heating energy source is gas, coal or other (05, 06, 99). | Asuinrakennukset, joiden lämmitysenergian lähde on kaasu, kivihiili tai muu (05, 06, 99).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "heating_unknown",
+            "type": "integer",
+            "title": "lammitys_ei_tietoa",
+            "description": "Residential buildings with no recorded heating energy source. | Asuinrakennukset, joilta lämmitysenergian lähde puuttuu.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": [
+          "municipality_code"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}

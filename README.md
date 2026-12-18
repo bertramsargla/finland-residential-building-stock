@@ -1,5 +1,7 @@
 # Asuinrakennuskanta postinumeroittain ja kunnittain / Residential building stock in Finland by postcode and municipality
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25397758.svg)](https://doi.org/10.5281/zenodo.25397758)
+
 [Suomeksi](#suomeksi) · [In English](#in-english)
 
 ## Suomeksi
